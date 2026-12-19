@@ -179,6 +179,35 @@ both images when pinning a deployment. The schema image is a one-shot database
 upgrade job, not another web server. Publication does **not** start containers or
 connect to Discord. The Compose quick start above still builds the local checkout.
 
+## How it works
+
+Syncing stores a snapshot of your server. Any change goes through a reviewable plan, and applying it re-reads live Discord state first. The LLM step is optional and happens outside D-View, with a file you control.
+
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant Web as D-View
+    participant DB as Database
+    participant DC as Discord
+    participant LLM as Any LLM
+    Admin->>Web: Sync the server
+    Web->>DC: Read roles, channels, overwrites
+    Web->>DB: Save snapshot
+    Admin->>Web: Export readable map
+    Web-->>Admin: Category and channel tree with names
+    Admin->>LLM: Map plus your request
+    LLM-->>Admin: Edited map
+    Admin->>Web: Import the file
+    Web->>Web: Validate and build a plan
+    Web-->>Admin: Plan with every change
+    Admin->>Web: Review and apply, with writes unlocked
+    Web->>DC: Re-read live state
+    Web->>DC: Write changes, skip anything that drifted
+    Web->>DB: Record each operation result
+    Admin->>Web: Generate rollback
+    Web-->>Admin: New reviewed plan
+```
+
 ## Operations and development
 
 - [Configuration, native development and troubleshooting](docs/self-hosting.md)
