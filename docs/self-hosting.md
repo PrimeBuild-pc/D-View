@@ -7,7 +7,7 @@
 | Service    | Purpose                                                                                                                              |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `postgres` | PostgreSQL 16, persistent `postgres_data` volume; no host port.                                                                      |
-| `schema`   | Non-root, one-shot safe index preparation and Prisma `db push --skip-generate`, after DB readiness. No destructive flags. Exit 0 is required before web starts. |
+| `schema`   | Non-root, one-shot safe index preparation and Prisma `db push`, after DB readiness. No destructive flags. Exit 0 is required before web starts. |
 | `web`      | Non-root Node/Next standalone server, static files included, on host `127.0.0.1:3000`.                                               |
 
 Web and schema drop capabilities, forbid privilege escalation and use read-only
