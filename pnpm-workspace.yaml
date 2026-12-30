@@ -21,6 +21,7 @@ overrides:
   source-map-js@>=1.0.0 <1.2.2: ^1.2.2
   vite@<8.1.7: 8.1.7
   minimatch@>=7.0.0 <11.0.7: 11.0.7
+  mysql2@<=3.24.6: ^3.24.7
 minimumReleaseAgeExclude:
   - effect@3.20.0
   - postcss@8.5.23
