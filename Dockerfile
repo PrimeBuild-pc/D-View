@@ -16,7 +16,7 @@ USER node
 # Client generation already happened at build time; keep this one-shot job read-only.
 # Dependencies were installed above with a frozen lockfile, so skip pnpm's pre-run
 # dependency check: on this read-only filesystem it would try to reinstall and fail.
-CMD ["pnpm", "--config.verify-deps-before-run=false", "--filter", "@dpd/database", "db:push", "--skip-generate"]
+CMD ["pnpm", "--config.verify-deps-before-run=false", "--filter", "@dpd/database", "db:push"]
 
 FROM source AS build
 RUN DPD_ENV_FILE=/tmp/dpd-build.env DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm build
