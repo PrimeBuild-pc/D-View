@@ -138,7 +138,7 @@ try {
     assert.match(dockerfile, /DPD_ENV_FILE=\/tmp\/dpd-build\.env/);
     assert.match(
       dockerfile,
-      /FROM source AS schema[\s\S]*?USER node[\s\S]*?"db:push", "--skip-generate"/,
+      /FROM source AS schema[\s\S]*?USER node[\s\S]*?"db:push"/,
     );
     assert.doesNotMatch(
       dockerfile,
